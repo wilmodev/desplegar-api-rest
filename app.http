@@ -23,7 +23,7 @@ Content-Type: application/json
   "director": "Rob Cohen",
   "duration": 106,
   "poster": "https://es.wikipedia.org/wiki/The_Fast_and_the_Furious_(pel%C3%ADcula_de_2001)#/media/Archivo:Tfatf-logo.svg",
-  "genre": ["Accion"],
+  "genre": ["Action"],
   "rate": 9.3
 }
 

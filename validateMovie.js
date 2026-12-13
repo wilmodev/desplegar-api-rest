@@ -1,33 +1,35 @@
-import z, { string } from 'zod'
+import z from 'zod'
 
-// {
-//   "id": "dcdd0fad-a94c-4810-8acc-5f108d3b18c3",
-//   "title": "The Shawshank Redemption",
-//   "year": 1994,
-//   "director": "Frank Darabont",
-//   "duration": 142,
-//   "poster": "https://i.ebayimg.com/images/g/4goAAOSwMyBe7hnQ/s-l1200.webp",
-//   "genre": ["Drama"],
-//   "rate": 9.3
-// }
+const GENRES = [
+  'Action',
+  'Adventure',
+  'Animation',
+  'Biography',
+  'Comedy',
+  'Crime',
+  'Documentary',
+  'Drama',
+  'Fantasy',
+  'Horror',
+  'Romance',
+  'Sci-Fi',
+  'Thriller'
+]
 
 const MovieSchema = z.object({
-  title: z.string({
-    invalid_type_error: 'Movie title must be a string',
-    requered_error: 'Movie title is requeired'
-  }),
+  title: z.string({ error: 'Movie title must be a string' }).min(1, 'Movie title is required'),
   year: z.number().int().min(1900).max(2027),
-  director: string().min(1),
-  poster: z.string().url(),
-  genre: z.array(z.enum(['Accion', 'comedia', 'documental', 'fantasía', 'drama', 'suspenso'])),
-  rate: z.number().min(0).max(10),
-  duration: z.number().positive()
+  director: z.string().min(1),
+  duration: z.number().int().positive(),
+  poster: z.url(),
+  genre: z.array(z.enum(GENRES)).min(1),
+  rate: z.number().min(0).max(10)
 })
 
-export function validateMovie (movie) {
-  return MovieSchema.safeParse(movie)
+export function validateMovie (input) {
+  return MovieSchema.safeParse(input)
 }
 
-export function partialiValidateMovie (input) {
+export function validatePartialMovie (input) {
   return MovieSchema.partial().safeParse(input)
 }
