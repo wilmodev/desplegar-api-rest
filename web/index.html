@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+  <style> 
+
+  </style>
+
+<script type="module">
+  const main = document.querySelector('main')
+  fetch('http://localhost:3000/movies')
+  .then(r => r.json)
+  .then(movies =>{
+    const html = movies.map(movie => {
+      return `
+        <article class='movie'>
+          <img src="${movie.poster}" alt="${movie.title}"/>
+          <h1>${movie.title}</h1>  
+        </article>
+      `
+    }) 
+  })
+</script>
+
+
+<body>
+  <main></main>
+</body>
+</html>
