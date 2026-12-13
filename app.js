@@ -1,10 +1,13 @@
 import express from 'express'
-import fs from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { validateMovie, partialiValidateMovie } from './validateMovie.js'
 import cors from 'cors'
 import process from 'node:process'
 const app = express()
-const movies = JSON.parse(await fs.readFile('./data/movies.json'))
+// require() resolves relative to this file (not the cwd) and lets
+// Vercel's file tracer bundle the JSON with the function.
+const require = createRequire(import.meta.url)
+const movies = require('./data/movies.json')
 app.disable('x-powered-by')
 
 app.use(express.json())
