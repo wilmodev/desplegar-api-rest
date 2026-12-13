@@ -15,7 +15,7 @@ app.use(cors({
     const ACEPTTED_ORIGINS = [
       'http://localhost:3000',
       'http://localhost:4000',
-      'http://localhost:5000',
+      'http://localhost:5500',
       'http://localhost:1234'
     ]
     if (ACEPTTED_ORIGINS.includes(origin)) return callback(null, true)
